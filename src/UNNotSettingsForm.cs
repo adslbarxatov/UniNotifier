@@ -70,9 +70,21 @@ namespace RD_AAOW
 			ComparatorValue.MouseWheel += ComparatorValue_MouseWheel;
 
 			// Локализация
-			RDLocale.SetControlsText (this);
-			BApply.Text = RDLocale.GetDefaultText (RDLDefaultTexts.Button_Apply);
-			BClose.Text = RDLocale.GetDefaultText (RDLDefaultTexts.Button_Cancel);
+			/*RDLocale.SetControlsText (this);
+			BApply. Text = RDLocale.GetDefaultText (RDLDefaultTexts.Button_Apply);
+			BClose. Text = RDLocale.GetDefaultText (RDLDefaultTexts.Button_Cancel);*/
+			RDLocale.SetControlText (this.Name, BeginningLabel);
+			RDLocale.SetControlText (this.Name, CheckAvailability);
+			RDLocale.SetControlText (this.Name, ComparatorFlag);
+			RDLocale.SetControlText (this.Name, EnabledCheck);
+			RDLocale.SetControlText (this.Name, EndingLabel);
+			RDLocale.SetControlText (this.Name, FrequencyLabel);
+			RDLocale.SetControlText (this.Name, LinkLabel);
+			RDLocale.SetControlText (this.Name, MisfitsFlag);
+			RDLocale.SetControlText (this.Name, NameLabel);
+			RDLocale.SetControlText (this.Name, OccurrenceLabel);
+			RDLocale.SetDefaultControlText (BApply, RDLDefaultTexts.Button_Apply);
+			RDLocale.SetDefaultControlText (BClose, RDLDefaultTexts.Button_Cancel);
 
 			char[] ctSplitter = [ '\n' ];
 			ComparatorType.Items.AddRange (RDLocale.GetText ("ComparatorTypes").Split (ctSplitter));

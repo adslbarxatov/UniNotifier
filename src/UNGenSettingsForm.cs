@@ -66,8 +66,6 @@ namespace RD_AAOW
 
 			RDGenerics.LoadWindowDimensions (this);
 
-			/*LanguageCombo.Items.AddRange (RDLocale.LanguagesNames);*/
-
 			ofd = new OpenFileDialog ();
 			sfd = new SaveFileDialog ();
 			ofd.Title = sfd.Title = RDGenerics.DefaultAssemblyVisibleName;
@@ -84,14 +82,6 @@ namespace RD_AAOW
 			TranslucencyField.Checked = NotificationsSupport.TranslucentLogItems;
 			FontSizeField.Value = NotificationsSupport.LogFontSize / 10.0m;
 
-			/*try
-				{
-				LanguageCombo.SelectedIndex = (int)RDLocale.CurrentLanguage;
-				}
-			catch
-				{
-				LanguageCombo.SelectedIndex = 0;
-				}*/
 			LocalizeForm_Click (null, null);
 
 			// Загрузка оповещений в список
@@ -248,19 +238,27 @@ namespace RD_AAOW
 		// Локализация формы
 		private void LocalizeForm_Click (object sender, EventArgs e)
 			{
-			/*// Сохранение
-			RDLocale.CurrentLanguage = (RDLanguages)LanguageCombo.SelectedIndex;*/
 			// Выбор языка
 			if ((sender != null) && !RDInterface.MessageBox ())
 				return;
 
 			// Локализация
-			RDLocale.SetControlsText (this);
-			BClose.Text = RDLocale.GetDefaultText (RDLDefaultTexts.Button_Close);
-			/*LanguageLabel.Text = RDLocale.GetDefaultText (RDLDefaultTexts.Control_InterfaceLanguageNC) + ":";*/
-			BLanguage.Text = RDLocale.GetDefaultText (RDLDefaultTexts.Control_InterfaceLanguage);
-			BWizard.Text = RDLocale.GetText ("NotMenu_AddWizard");
-			BCloseAndRequest.Text = RDLocale.GetText ("BCloseAndRequest");
+			/*RDLocale.SetControlsText (this);
+			BClose. Text = RDLocale.GetDefaultText (RDLDefaultTexts.Button_Close);
+			BLanguage. Text = RDLocale.GetDefaultText (RDLDefaultTexts.Control_InterfaceLanguage);
+			BWizard. Text = RDLocale.GetText ("NotMenu_AddWizard");
+			BCloseAndRequest. Text = RDLocale.GetText ("BCloseAndRequest");*/
+			RDLocale.SetControlText (this.Name, FontSizeLabel);
+			RDLocale.SetControlText (this.Name, GeneralSection);
+			RDLocale.SetControlText (this.Name, LogColorLabel);
+			RDLocale.SetControlText (this.Name, NotificationsSection);
+			RDLocale.SetControlText (this.Name, TranslucencyField);
+			RDLocale.SetControlText (this.Name, UrgentSigLabel);
+			RDLocale.SetControlText (this.Name, WindowCallFlag);
+			RDLocale.SetDefaultControlText (BClose, RDLDefaultTexts.Button_Close);
+			RDLocale.SetDefaultControlText (BLanguage, RDLDefaultTexts.Control_InterfaceLanguage);
+			RDLocale.SetControlText (BWizard, "NotMenu_AddWizard");
+			RDLocale.SetControlText (BCloseAndRequest);
 
 			ofd.Filter = sfd.Filter = RDLocale.GetText (NotificationsSet.SettingsFileExtension + "file") + "|*." +
 				NotificationsSet.SettingsFileExtension;

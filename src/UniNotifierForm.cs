@@ -117,10 +117,13 @@ namespace RD_AAOW
 		private void ReloadNotificationsList ()
 			{
 			// Локализация зависимой части интерфейса
-			BGo.Text = RDLocale.GetDefaultText (RDLDefaultTexts.Button_GoTo);
-			BClose.Text = RDLocale.GetDefaultText (RDLDefaultTexts.Button_Hide);
+			/*BGo. Text = RDLocale.GetDefaultText (RDLDefaultTexts.Button_GoTo);
+			BClose. Text = RDLocale.GetDefaultText (RDLDefaultTexts.Button_Hide);
 
-			AutoscrollFlag.Text = RDLocale.GetText ("AutoscrollFlag");
+			AutoscrollFlag. Text = RDLocale.GetText ("AutoscrollFlag");*/
+			RDLocale.SetDefaultControlText (BGo, RDLDefaultTexts.Button_GoTo);
+			RDLocale.SetDefaultControlText (BClose, RDLDefaultTexts.Button_Hide);
+			RDLocale.SetControlText (AutoscrollFlag);
 
 			if (textContextMenu == null)
 				{
@@ -166,9 +169,9 @@ namespace RD_AAOW
 			// Только локализация
 			if (!create)
 				{
-				ni.ContextMenuStrip.Items[0].Text = RDLocale.GetText ("MainMenuOption02");
-				ni.ContextMenuStrip.Items[1].Text = RDLocale.GetDefaultText (RDLDefaultTexts.Control_AppAbout);
-				ni.ContextMenuStrip.Items[2].Text = RDLocale.GetDefaultText (RDLDefaultTexts.Button_Exit);
+				ni.ContextMenuStrip.Items[0]. Text = RDLocale.GetText ("MainMenuOption02");
+				ni.ContextMenuStrip.Items[1]. Text = RDLocale.GetDefaultText (RDLDefaultTexts.Control_AppAbout);
+				ni.ContextMenuStrip.Items[2]. Text = RDLocale.GetDefaultText (RDLDefaultTexts.Button_Exit);
 
 				return;
 				}
