@@ -70,9 +70,6 @@ namespace RD_AAOW
 			ComparatorValue.MouseWheel += ComparatorValue_MouseWheel;
 
 			// Локализация
-			/*RDLocale.SetControlsText (this);
-			BApply. Text = RDLocale.GetDefaultText (RDLDefaultTexts.Button_Apply);
-			BClose. Text = RDLocale.GetDefaultText (RDLDefaultTexts.Button_Cancel);*/
 			RDLocale.SetControlText (this.Name, BeginningLabel);
 			RDLocale.SetControlText (this.Name, CheckAvailability);
 			RDLocale.SetControlText (this.Name, ComparatorFlag);
@@ -86,7 +83,7 @@ namespace RD_AAOW
 			RDLocale.SetDefaultControlText (BApply, RDLDefaultTexts.Button_Apply);
 			RDLocale.SetDefaultControlText (BClose, RDLDefaultTexts.Button_Cancel);
 
-			char[] ctSplitter = [ '\n' ];
+			char[] ctSplitter = ['\n'];
 			ComparatorType.Items.AddRange (RDLocale.GetText ("ComparatorTypes").Split (ctSplitter));
 
 			// Загрузка параметров

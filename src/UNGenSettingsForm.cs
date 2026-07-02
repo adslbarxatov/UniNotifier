@@ -243,11 +243,6 @@ namespace RD_AAOW
 				return;
 
 			// Локализация
-			/*RDLocale.SetControlsText (this);
-			BClose. Text = RDLocale.GetDefaultText (RDLDefaultTexts.Button_Close);
-			BLanguage. Text = RDLocale.GetDefaultText (RDLDefaultTexts.Control_InterfaceLanguage);
-			BWizard. Text = RDLocale.GetText ("NotMenu_AddWizard");
-			BCloseAndRequest. Text = RDLocale.GetText ("BCloseAndRequest");*/
 			RDLocale.SetControlText (this.Name, FontSizeLabel);
 			RDLocale.SetControlText (this.Name, GeneralSection);
 			RDLocale.SetControlText (this.Name, LogColorLabel);

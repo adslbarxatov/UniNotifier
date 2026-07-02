@@ -117,10 +117,6 @@ namespace RD_AAOW
 		private void ReloadNotificationsList ()
 			{
 			// Локализация зависимой части интерфейса
-			/*BGo. Text = RDLocale.GetDefaultText (RDLDefaultTexts.Button_GoTo);
-			BClose. Text = RDLocale.GetDefaultText (RDLDefaultTexts.Button_Hide);
-
-			AutoscrollFlag. Text = RDLocale.GetText ("AutoscrollFlag");*/
 			RDLocale.SetDefaultControlText (BGo, RDLDefaultTexts.Button_GoTo);
 			RDLocale.SetDefaultControlText (BClose, RDLDefaultTexts.Button_Hide);
 			RDLocale.SetControlText (AutoscrollFlag);
