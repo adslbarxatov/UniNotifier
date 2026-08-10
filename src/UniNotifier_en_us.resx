@@ -275,7 +275,7 @@ It is also possible to display a notification only if this condition is met</val
     <value>To &amp;file</value>
   </data>
   <data name="undfile" xml:space="preserve">
-    <value>Settings exchange file for uNot service</value>
+    <value>Settings exchange file for UniNotifier service</value>
   </data>
   <data name="ComparatorTypes" xml:space="preserve">
     <value>greater than

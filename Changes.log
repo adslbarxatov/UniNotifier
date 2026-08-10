@@ -1,5 +1,12 @@
 UniNotifier: changes log
 
+Version 9.1:
+• The app now stores its settings in the notifications exchange file instead
+  of the registry;
+• The length of the notifications list is now unlimited;
+• The exchange file format is now properly versioned and got UTF8 encoding
+  instead of UTF16
+
 Version 9.0:
 • Applied the updated GitHub markup for version numbers
 

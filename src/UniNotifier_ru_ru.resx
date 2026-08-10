@@ -275,7 +275,7 @@
     <value>В &amp;файл</value>
   </data>
   <data name="undfile" xml:space="preserve">
-    <value>Файл обмена настройками службы uNot</value>
+    <value>Файл обмена настройками службы UniNotifier</value>
   </data>
   <data name="ComparatorTypes" xml:space="preserve">
     <value>больше, чем

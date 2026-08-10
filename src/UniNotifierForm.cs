@@ -109,7 +109,8 @@ namespace RD_AAOW
 				this.Hide ();
 
 			// Запуск
-			MainTimer.Interval = (int)ProgramDescription.MasterFrameLength * 4;
+			/*MainTimer.Interval = (int)ProgramDescription.MasterFrameLength * 4;*/
+			MainTimer.Interval = (int)Notification.TimerStep;
 			MainTimer.Enabled = true;
 			}
 
@@ -288,7 +289,7 @@ namespace RD_AAOW
 				notNumbers.Add (ns.CurrentNotificationNumberInList);
 				}
 
-			e.Result = null;
+			e.Result = 0;
 			}
 
 		// Метод устанавливает новое состояние срочности для набора уведомлений
@@ -340,8 +341,7 @@ namespace RD_AAOW
 			MainTimer.Enabled = false;
 
 			// Настройка
-			UNGenSettingsForm sf = new UNGenSettingsForm (ns, (uint)MainTimer.Interval *
-				NotificationsSet.MaxNotifications / 60000,
+			UNGenSettingsForm sf = new UNGenSettingsForm (ns, /*(uint)MainTimer. Interval * 30 / 60000,*/
 				sender == null ? notSenders[textContextSender] : -1);
 
 			// Запоминание настроек

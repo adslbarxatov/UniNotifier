@@ -52,13 +52,13 @@ namespace RD_AAOW
 		/// <param name="UpdatingFrequencyStep">Шаг изменения частоты обновления</param>
 		/// <param name="NotificationForSetup">Номер оповещения для настройки. Выбирается в
 		/// списке при старте интерфейса. При отрицательном значении параметр игнорируется</param>
-		public UNGenSettingsForm (NotificationsSet Notifications, uint UpdatingFrequencyStep,
+		public UNGenSettingsForm (NotificationsSet Notifications, /*uint UpdatingFrequencyStep,*/
 			int NotificationForSetup)
 			{
 			// Инициализация
 			InitializeComponent ();
 			notifications = Notifications;
-			updatingFrequencyStep = UpdatingFrequencyStep;
+			updatingFrequencyStep = /*UpdatingFrequencyStep;*/ Notification.UpdateFrequencyStep;
 
 			// Настройка контролов
 			this.Text = RDGenerics.DefaultAssemblyVisibleName;
@@ -68,7 +68,7 @@ namespace RD_AAOW
 
 			ofd = new OpenFileDialog ();
 			sfd = new SaveFileDialog ();
-			ofd.Title = sfd.Title = RDGenerics.DefaultAssemblyVisibleName;
+			/*ofd. Title = sfd. Title = RDGenerics.DefaultAssemblyVisibleName;*/
 			ofd.CheckFileExists = ofd.CheckPathExists = true;
 			sfd.OverwritePrompt = true;
 			ofd.Multiselect = false;
@@ -106,7 +106,7 @@ namespace RD_AAOW
 		private void LoadNotifications ()
 			{
 			NotLayout.Controls.Clear ();
-			BWizard.Enabled = (notifications.Notifications.Count < NotificationsSet.MaxNotifications);
+			/*BWizard.Enabled = (notifications.Notifications.Count < NotificationsSet.MaxNotifications);*/
 
 			for (int i = 0; i < notifications.Notifications.Count; i++)
 				{
@@ -143,7 +143,7 @@ namespace RD_AAOW
 
 			// Настройка меню
 			notMenu.Items[3].Enabled = (notifications.Notifications.Count > 1);
-			notMenu.Items[1].Enabled = (notifications.Notifications.Count < NotificationsSet.MaxNotifications);
+			/*notMenu.Items[1].Enabled = (notifications.Notifications.Count < NotificationsSet.MaxNotifications);*/
 
 			// Отображение
 			notMenu.Show (l, Point.Empty);
@@ -296,7 +296,7 @@ namespace RD_AAOW
 						return;
 
 					// Сохранение
-					try
+					/*try
 						{
 						File.WriteAllText (sfd.FileName, notifications.GetSettingsList (),
 							RDGenerics.GetEncoding (RDEncodings.Unicode16));
@@ -306,19 +306,28 @@ namespace RD_AAOW
 						RDInterface.MessageBox (RDMessageFlags.Warning | RDMessageFlags.CenterText,
 							string.Format (RDLocale.GetDefaultText (RDLDefaultTexts.Message_SaveFailure_Fmt),
 							sfd.FileName));
-						}
+						}*/
+					if (!notifications.SaveSettingsFile (sfd.FileName))
+						RDInterface.MessageBox (RDMessageFlags.Warning | RDMessageFlags.CenterText,
+							string.Format (RDLocale.GetDefaultText (RDLDefaultTexts.Message_SaveFailure_Fmt),
+							Path.GetFileName (sfd.FileName)));
+					else
+						RDInterface.MessageBox (RDMessageFlags.Success | RDMessageFlags.CenterText,
+							string.Format (RDLocale.GetDefaultText (RDLDefaultTexts.Message_SaveSuccess_Fmt),
+							Path.GetFileName (sfd.FileName)), 750);
 					break;
 
 				// Копирование
 				case RDMessageButtons.ButtonTwo:
-					string spl = NotificationsTemplatesProvider.ClipboardTemplateSplitter[0].ToString ();
+					/*string spl = NotificationsTemplatesProvider.ClipboardTemplateSplitter[0].ToString ();
 					string sett = notifications.Notifications[notSender].Name + spl;
 					sett += notifications.Notifications[notSender].Link + spl;
 					sett += notifications.Notifications[notSender].Beginning + spl;
 					sett += notifications.Notifications[notSender].Ending + spl;
 					sett += notifications.Notifications[notSender].OccurrenceNumber.ToString ();
 
-					RDGenerics.SendToClipboard (sett, true);
+					RDGenerics.SendToClipboard (sett, true);*/
+					notifications.SendSettingsToClipboard ((uint)notSender);
 					break;
 				}
 			}
@@ -348,7 +357,7 @@ namespace RD_AAOW
 					RDMessageButtons.ButtonOne)
 					return;
 
-				string settings;
+				/*string settings;
 				try
 					{
 					settings = File.ReadAllText (ofd.FileName,
@@ -363,7 +372,15 @@ namespace RD_AAOW
 					}
 
 				// Загрузка оповещений
-				notifications.SetSettingsList (settings);
+				notifications.SetSettingsList (settings);*/
+				if (!notifications.LoadSettingsFile (ofd.FileName ))
+					{
+					RDInterface.MessageBox (RDMessageFlags.Warning | RDMessageFlags.CenterText,
+						string.Format (RDLocale.GetDefaultText (RDLDefaultTexts.Message_LoadFailure_Fmt),
+						ofd.FileName));
+					return;
+					}
+
 				LoadNotifications ();
 
 				wf.Dispose ();
