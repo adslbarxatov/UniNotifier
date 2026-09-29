@@ -4,7 +4,7 @@
 
 The web resources supervisor service.
 
-A detailed description of the app is available on [its own page](https://adslbarxatov.github.io/UniNotifier).
+:warning: ***This project has been replaced with the [UniObserver tool](https://adslbarxatov.github.io/UniObserver). This repository will no longer receive updates***
 
 ---
 
@@ -19,7 +19,7 @@ By starting to work with this product, you fully agree with this Policy and acce
 
 Служба наблюдения за состоянием веб-ресурсов.
 
-Подробное описание приложения доступно на [отдельной странице](https://adslbarxatov.github.io/UniNotifier/ru).
+:warning: ***Проект заменён [инструментом UniObserver](https://adslbarxatov.github.io/UniObserver/ru). Данный репозиторий более не будет получать обновления***
 
 ---
 
